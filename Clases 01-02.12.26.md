@@ -48,3 +48,8 @@ HSPI: 14, 12, 13 y 15
 Usos: microSD, pantallas TFT, RFID e IMU
 
 En la comparativa, UART es la más sencilla de conectar, I2C la que más pines ahorra y SPI la más rápida, aunque usa más GPIO y no tiene ACK nativo
+
+RTOS:
+RTOS (sistema operativo de tiempo real) es un so pequeño para microcontroladores como el ESP32. Divide el programa en tareas con prioridad, y el planificador siempre ejecuta primero la tarea lista más importante. Lo urgente se atiende dentro de un tiempo máximo garantizado, y se usa en airbags, drones o marcapasos
+
+El ESP32 trae FreeRTOS incluido. Con vTaskDelay() solo duerme una tarea y las demás siguen corriendo, mientras que un delay() en el loop() frena todo el programa. Para pasarse datos, las tareas usan colas, y para turnarse un bus como I2C o SPI, un mutex. Del Wi-Fi y el Bluetooth se encarga el núcleo 0; tu código corre en el núcleo 1
